@@ -1,0 +1,9 @@
+<application>
+  <component name="UISettings">
+    <option name="EDITOR_TAB_LIMIT" value="3" />
+    <option name="EDITOR_TAB_PLACEMENT" value="0" />
+    <option name="BORDERLESS_MODE" value="false" />
+    <option name="SHOW_STATUS_BAR" value="false" />
+    <option name="UI_DENSITY" value="COMPACT" />
+  </component>
+</application>

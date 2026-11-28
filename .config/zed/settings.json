@@ -1,50 +1,139 @@
+// Zed settings
 {
-  "toolbar": {
-    "quick_actions": false
-  },
-  "show_edit_predictions": true,
-  "features": {
-    "edit_prediction_provider": "copilot"
-  },
-  "terminal": {
-    "shell": "system",
-    "env": {
-      "ZED_TERMINAL": "1"
-    },
-    "line_height": { "custom": 1.25 }
-  },
+  "vim_mode": true,
+  "icon_theme": "Symbols Icon Theme",
   "project_panel": {
-    "dock": "left",
-    "indent_size": 12
+    "dock": "left"
   },
-  "agent": {
-    "inline_assistant_model": {
-      "provider": "copilot_chat",
-      "model": "claude-4-sonnet"
+  "ui_font_size": 30,
+  "buffer_font_size": 30,
+  "theme": "Coffee & Tea — Review",
+  "buffer_font_family": "IosevkaTerm Nerd Font",
+  "ui_font_family": "IosevkaTerm Nerd Font",
+  "multi_cursor_modifier": "ctrl",
+  "languages": {
+    "Nix": {
+      "language_servers": ["nixd", "!nil"]
     },
-    "model_parameters": [],
-    "default_model": {
-      "provider": "copilot_chat",
-      "model": "claude-sonnet-4"
+    "QML": {
+      "formatter": {
+        "external": {
+          "command": "sh",
+          "arguments": [
+            "-c",
+            "tmp=$(mktemp --suffix .qml); cat > $tmp; qmlformat $tmp"
+          ]
+        }
+      }
     }
   },
-  "vim_mode": true,
-  "vim": {
-    "toggle_relative_line_numbers": true
+  "lsp": {
+    "nixd": {
+      "settings": {
+        "nixpkgs": {
+          "expr": "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs {}"
+        },
+        "formatting": {
+          "command": ["alejandra"]
+        }
+      }
+    },
+    "qml": {
+      "binary": {
+        "arguments": ["-E"]
+      }
+    }
   },
-  "ui_font_size": 16,
-  "buffer_font_size": 16,
-  "agent_font_size": 16,
-  "ui_font_family": "IosevkaTerm Nerd Font",
-  "buffer_font_family": "IosevkaTerm Nerd Font",
-  "theme": {
-    "mode": "system",
-    "light": "Kanagawa Lotus",
-    "dark": "Gentleman Kanagawa Blur"
-  },
-  "diagnostics": {
-    "inline": {
+  "context_servers": {
+    "browseros-neo": {
+      "url": "http://127.0.0.1:9010/mcp",
       "enabled": true
     }
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+    "show_new_tab_button": true,
+    "show_close_button": "always"
+  },
+  "title_bar": {
+    "show": "always",
+    "show_branch_status_icon": true,
+    "show_branch_name": true,
+    "show_worktree_name": true,
+    "show_project_items": true,
+    "show_onboarding_banner": false,
+    "show_user_picture": true,
+    "show_user_menu": true,
+    "show_sign_in": false,
+    "show_menus": false
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false
+  },
+  "window": {
+    "decorations": "system"
+  },
+  "cursor_blink": true,
+  "cursor_shape": "block",
+  "relative_line_numbers": "enabled",
+  "scrollbar": {
+    "show": "auto",
+    "width": 8
+  },
+  "soft_wrap": "editor_width",
+  "wrap_guide": 100,
+  "indent_guide": {
+    "enabled": true,
+    "coloring": "indent_aware"
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
+    "edit_debounce_ms": 700
+  },
+  "diagnostics": {
+    "enabled": true,
+    "show_severity": "warning"
+  },
+  "file_finder": {
+    "follow_symlinks": true,
+    "show_hidden": false
+  },
+  "terminal": {
+    "font_family": "IosevkaTerm Nerd Font",
+    "font_size": 30,
+    "line_height": "comfortable",
+    "option_as_meta": true,
+    "dock": "bottom"
+  },
+  "collaboration_panel": {
+    "enabled": false
+  },
+  "agent": {
+    "enabled": true,
+    "default_model": {
+      "provider": "anthropic",
+      "model": "claude-3.5-sonnet"
+    }
+  },
+  "auto_save": "on_focus_change",
+  "auto_update": true,
+  "confirm_quit": false,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "experimental.theme_overrides": {
+    "background.appearance": "blurred",
+    "background": "#00000075",
+    "editor.background": "#00000075",
+    "panel.background": "#00000020",
+    "tab_bar.background": "#00000075",
+    "title_bar.background": "#00000075",
+    "toolbar.background": "#00000075",
+    "status_bar.background": "#00000075"
   }
 }
