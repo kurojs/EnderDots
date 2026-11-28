@@ -4,15 +4,15 @@ if status is-interactive
 
     zoxide init fish | source
     atuin init fish | source
-    # Coffee & Tea Review syntax colors
-    set fish_color_command 5fd0c6
-    set fish_color_param c98fdc
-    set fish_color_error ef7fa7
+    # Kurox syntax colors
+    set fish_color_command 86efac
+    set fish_color_param c4b5fd
+    set fish_color_error eb6f92
     set fish_color_autosuggestion 5c6170
     set fish_color_comment 5c6170
-    set fish_color_operator b8dcff
-    set fish_color_escape d8a8e5
-    set fish_color_redirection b8dcff
+    set fish_color_operator f6c177
+    set fish_color_escape e8a0bf
+    set fish_color_redirection f6c177
     set fish_color_valid_path --underline
     # Fish abbreviations (expand inline)
     abbr -a gc 'git commit'
