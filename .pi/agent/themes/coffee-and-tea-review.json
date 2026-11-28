@@ -3,8 +3,8 @@
   "name": "coffee-and-tea-review",
   "appearance": "dark",
   "vars": {
-    "bg": "#14192000",
-    "bgElevated": "#20293800",
+    "bg": "#141920",
+    "bgElevated": "#202938",
     "fg": "#d7dee9",
     "muted": "#93a1b3",
     "accent": "#a3d2ff",
@@ -14,10 +14,10 @@
     "magenta": "#c98fdc",
     "selection": "#352c58",
     "dim": "#5c6170",
-    "panelUser": "#00000000",
-    "panelTool": "#00000000",
-    "panelGreen": "#00000000",
-    "panelErr": "#00000000",
+    "panelUser": "#141920",
+    "panelTool": "#141920",
+    "panelGreen": "#141920",
+    "panelErr": "#141920",
     "selectBg": "#352c58"
   },
   "colors": {
