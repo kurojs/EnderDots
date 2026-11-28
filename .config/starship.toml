@@ -6,74 +6,74 @@ $directory$git_branch$git_commit$git_status$status $nodejs$python$rust$golang$do
 $username"""
 
 [username]
-format = "[<](bold white)[$user](bold #8f86e8)[>](bold white) "
+format = "[<](bold #d7dee9)[$user](bold #a3d2ff)[>](bold #d7dee9) "
 disabled = false
 show_always = true
 
 [status]
 format = "[✗ $status]($style) "
-style = "bold #eb6f92"
+style = "bold #ef7fa7"
 disabled = false
 
 [cmd_duration]
 min_time = 2000
 format = "[󰅐 $duration]($style) "
-style = "bold #94a3b8"
+style = "bold #93a1b3"
 
 [directory]
 truncation_length = 0
 truncation_symbol = ""
 home_symbol = "󰋜 "
-style = "bold #8f86e8"
-format = "[󰉖]($style)[ $path ](bold #8f86e8)"
+style = "bold #a3d2ff"
+format = "[󰉖]($style)[ $path ](bold #a3d2ff)"
 
 [git_branch]
 format = "[ $branch]($style) "
-style = "bold #86efac"
+style = "bold #5fd0c6"
 
 [git_commit]
 commit_hash_length = 7
 format = "[ $hash]($style) "
-style = "bold #e8a0bf"
+style = "bold #c98fdc"
 
 [git_status]
-style = "bold #86efac"
+style = "bold #5fd0c6"
 format = '[$all_status$ahead_behind]($style) '
 conflicted = " "
-ahead = " "
-behind = " "
-diverged = " "
+ahead = "↑"
+behind = "↓"
+diverged = "⇅"
 up_to_date = ""
-untracked = " "
-stashed = " "
-modified = " "
-staged = " "
-renamed = " "
-deleted = " "
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "→"
+deleted = "✗"
 
 [nodejs]
 format = "[ $version]($style) "
-style = "bold #94a3b8"
+style = "bold #5fd0c6"
 disabled = false
 
 [python]
 format = "[ $version]($style) "
-style = "bold #94a3b8"
+style = "bold #e0b267"
 disabled = false
 
 [rust]
 format = "[ $version]($style) "
-style = "bold #94a3b8"
+style = "bold #e0b267"
 disabled = false
 
 [golang]
 format = "[ $version]($style) "
-style = "bold #94a3b8"
+style = "bold #a3d2ff"
 disabled = false
 
 [docker_context]
 format = "[ $context]($style) "
-style = "bold #94a3b8"
+style = "bold #93a1b3"
 disabled = false
 
 [package]
