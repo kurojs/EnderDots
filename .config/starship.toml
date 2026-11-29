@@ -1,17 +1,18 @@
 add_newline = false
 command_timeout = 2000
+right_format = "$time"
 
 format = """
-$directory$git_branch$git_commit$git_status$status $nodejs$python$rust$golang$docker_context$cmd_duration
-$username"""
+$hostname$directory$git_branch$git_commit$git_state$git_status$git_metrics$status $jobs$nodejs$python$rust$golang$bun$deno$java$kotlin$scala$lua$php$ruby$swift$zig$c$dotnet$elixir$haskell$dart$julia$cmake$terraform$nix_shell$conda$docker_context$cmd_duration
+$username$character"""
 
 [username]
-format = "[<](bold white)[$user](bold #8f86e8)[>](bold white) "
+format = "[$user](bold #8a85dc) "
 disabled = false
 show_always = true
 
 [status]
-format = "[✗ $status]($style) "
+format = "[✗ $status( $common_meaning)( $signal_name)]($style) "
 style = "bold #eb6f92"
 disabled = false
 
@@ -21,68 +22,212 @@ format = "[󰅐 $duration]($style) "
 style = "bold #94a3b8"
 
 [directory]
-truncation_length = 0
-truncation_symbol = ""
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
 home_symbol = "󰋜 "
-style = "bold #8f86e8"
-format = "[󰉖]($style)[ $path ](bold #8f86e8)"
+read_only = " \uf023"
+style = "bold #c4b5fd"
+read_only_style = "bold #ef7fa7"
+format = "[󰉖]($style)[ $path]($style)[$read_only]($read_only_style) "
 
-[git_branch]
-format = "[ $branch]($style) "
-style = "bold #86efac"
-
-[git_commit]
-commit_hash_length = 7
-format = "[ $hash]($style) "
-style = "bold #e8a0bf"
-
-[git_status]
-style = "bold #86efac"
-format = '[$all_status$ahead_behind]($style) '
-conflicted = " "
-ahead = " "
-behind = " "
-diverged = " "
-up_to_date = ""
-untracked = " "
-stashed = " "
-modified = " "
-staged = " "
-renamed = " "
-deleted = " "
-
-[nodejs]
-format = "[ $version]($style) "
-style = "bold #94a3b8"
-disabled = false
-
-[python]
-format = "[ $version]($style) "
-style = "bold #94a3b8"
-disabled = false
-
-[rust]
-format = "[ $version]($style) "
-style = "bold #94a3b8"
-disabled = false
-
-[golang]
-format = "[ $version]($style) "
-style = "bold #94a3b8"
-disabled = false
-
-[docker_context]
-format = "[ $context]($style) "
-style = "bold #94a3b8"
-disabled = false
+[directory.substitutions]
+"Desktop" = "\uf108 Desktop"
+"Documents" = "\uf0f6 Documents"
+"Downloads" = "\uf019 Downloads"
+"Pictures" = "\uf03e Pictures"
+"Music" = "\uf001 Music"
 
 [package]
 disabled = true
 [hostname]
-disabled = true
+ssh_only = true
+format = "[$hostname]($style) "
+style = "bold #e0b267"
+disabled = false
 [shell]
 disabled = true
 [battery]
 disabled = true
 [time]
-disabled = true
+disabled = false
+time_format = "%H:%M"
+format = "[$time]($style)"
+style = "bold #64748b"
+
+[character]
+success_symbol = "[❯](bold #8a85dc)"
+error_symbol = "[❯](bold #ef7fa7)"
+vimcmd_symbol = "[❮](bold #5fd0c6)"
+
+[jobs]
+symbol = "✦"
+style = "bold #e0b267"
+number_threshold = 1
+format = "[$symbol $number]($style) "
+
+[git_branch]
+format = "[\uf418 $branch]($style) "
+style = "bold #5fd0c6"
+
+[git_commit]
+commit_hash_length = 7
+tag_disabled = false
+tag_symbol = " \uf412 "
+format = "[\uf417 $hash$tag]($style) "
+style = "bold #e8a0bf"
+
+[git_status]
+style = "bold #5fd0c6"
+format = '[$all_status$ahead_behind]($style) '
+conflicted = "\uf071 ${count} "
+ahead = "\uf062 ${count} "
+behind = "\uf063 ${count} "
+diverged = "\uf07d \uf062${ahead_count} \uf063${behind_count} "
+up_to_date = ""
+untracked = "\uf128 ${count} "
+stashed = "\uf187 ${count} "
+modified = "\uf040 ${count} "
+staged = "\uf00c ${count} "
+renamed = "\uf061 ${count} "
+deleted = "\uf1f8 ${count} "
+
+[git_state]
+rebase = "\uf418 rebase"
+merge = "\uf419 merge"
+revert = "\uf0e2 revert"
+cherry_pick = "\uf417 cherry-pick"
+bisect = "\uf002 bisect"
+am = "\uf1d8 am"
+am_or_rebase = "\uf418 am/rebase"
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "bold #e0b267"
+
+[git_metrics]
+disabled = false
+added_style = "bold #5fd0c6"
+deleted_style = "bold #ef7fa7"
+format = "([\uf457 $added]($added_style) )([\uf458 $deleted]($deleted_style) )"
+
+[python]
+format = "[\ue235 $version( \\($virtualenv\\))]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[docker_context]
+format = "[\uf308 $context]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[nix_shell]
+format = "[\uf313 $state]($style) "
+style = "bold #94a3b8"
+
+[conda]
+format = "[\uf10c $environment]($style) "
+style = "bold #94a3b8"
+
+[nodejs]
+format = "[\ue718 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[rust]
+format = "[\ue7a8 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[golang]
+format = "[\ue627 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[bun]
+format = "[\ue76f $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[deno]
+format = "[\ue7c0 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[java]
+format = "[\ue256 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[kotlin]
+format = "[\ue634 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[scala]
+format = "[\ue737 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[lua]
+format = "[\ue620 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[php]
+format = "[\ue608 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[ruby]
+format = "[\ue791 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[swift]
+format = "[\ue755 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[zig]
+format = "[\ue6a9 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[c]
+format = "[\ue61e $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[dotnet]
+format = "[\ue77f $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[elixir]
+format = "[\ue62d $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[haskell]
+format = "[\ue777 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[dart]
+format = "[\ue798 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[julia]
+format = "[\ue624 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[cmake]
+format = "[\ue794 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
+
+[terraform]
+format = "[\U000f1062 $version]($style) "
+style = "bold #94a3b8"
+disabled = false
