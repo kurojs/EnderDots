@@ -1,0 +1,64 @@
+mode = "dark"
+
+# Accent color -- focused panel borders, selected-row highlight.
+accent = "#878dc9"
+
+# Selected-row background.
+selection = "#2b3358"
+
+# Header rows, secondary borders.
+muted = "#878dc9"
+
+# Base background.
+background = "#0c1020"
+
+# A darker background shade.
+dark_background = "#090c18"
+
+# The darkest background shade.
+darker_background = "#060810"
+
+# A lighter background shade.
+lighter_background = "#182038"
+
+# Base foreground/text color.
+foreground = "#aeb7ce"
+
+# A dimmer foreground shade.
+dark_foreground = "#858fa8"
+
+# A lighter foreground shade.
+light_foreground = "#c0c8dc"
+
+# The brightest foreground shade.
+bright_foreground = "#d2d9ea"
+
+# Categorical colors.
+red = "#ef7fa7"
+
+yellow = "#f0d77a"
+
+orange = "#e0b267"
+
+green = "#5fd0c6"
+
+cyan = "#6fdcf0"
+
+blue = "#a3d2ff"
+
+magenta = "#c98fdc"
+
+brown = "#e0b8a0"
+
+# Brighter variants.
+bright_red = "#ff9cc0"
+
+bright_yellow = "#f8e69c"
+
+bright_green = "#82e8de"
+
+bright_cyan = "#9aeaf8"
+
+bright_blue = "#c4e2ff"
+
+bright_magenta = "#e0aff0"
