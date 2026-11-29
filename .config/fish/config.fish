@@ -5,7 +5,7 @@ if status is-interactive
     zoxide init fish | source
     atuin init fish | source
     # Kurox syntax colors
-    set fish_color_command 86efac
+    set fish_color_command 8cd9d6
     set fish_color_param c4b5fd
     set fish_color_error eb6f92
     set fish_color_autosuggestion 5c6170
