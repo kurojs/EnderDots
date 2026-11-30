@@ -1,0 +1,6 @@
+@-moz-document url-prefix("moz-extension://f669a4a2-422c-44aa-99b8-0f7fbced7531/") {
+    html, body {
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+}
