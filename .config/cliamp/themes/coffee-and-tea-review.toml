@@ -1,0 +1,9 @@
+# Coffee & Tea — Review
+# bg is omitted on purpose: the terminal background shows through (transparent),
+# same as the opencode/pi themes. Add bg = "#141920" for an opaque app background.
+accent = "#c4b5fd"
+bright_fg = "#d7dee9"
+fg = "#93a1b3"
+green = "#5fd0c6"
+yellow = "#e0b267"
+red = "#ef7fa7"
