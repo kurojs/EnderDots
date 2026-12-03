@@ -1,6 +1,6 @@
-background-opacity = 0.80
+gtk-single-instance = true
+background-opacity = 0.75
 background-blur = 20
-window-decoration = none
 
 window-theme = ghostty
 
@@ -28,9 +28,8 @@ selection-background = 7465a1
 selection-foreground = f3f6f9
 
 font-family = IosevkaTerm NF
-font-family = Segoe UI Emoji
 font-codepoint-map = U+1F1E6-U+1F1FF=Noto Color Emoji
-font-size = 18
+font-size = 24
 window-padding-color = extend
 window-step-resize = true
 window-padding-balance = true
@@ -42,7 +41,12 @@ keybind = alt+left=unbind
 keybind = alt+right=unbind
 
 ### KeyBindings
-keybind = global:alt+z=toggle_quick_terminal
+# KDE Wayland: Keep the global keybind below commented out to prevent duplicate floating terminals.
+# Instead, bind Alt+Z in System Settings -> Keyboard -> Shortcuts to this D-Bus command:
+# gdbus call --session --dest com.mitchellh.ghostty --object-path /com/mitchellh/ghostty --method org.gtk.Actions.Activate "toggle-quick-terminal" "[]" "{}"
+# (Uncomment the line below if using X11 or another desktop environment)
+# keybind = global:alt+z=toggle_quick_terminal
+
 keybind = alt+f=toggle_split_zoom
 
 keybind = alt+v=new_split:right
@@ -66,7 +70,7 @@ keybind = alt+s=write_screen_file:paste
 ### command = "tmux new-session -A -s main"
 keybind = shift+enter=text:\x1b\r
 
-### background-image = /home/kuro/Desktop/ファイル/画像/gastly.png
+### background-image = /home/kuro/Desktop/ファイル/アイコン/gastly.png
 background-image-position = bottom-right
 background-image-fit = none
 background-image-opacity = 0.3
